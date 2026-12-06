@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+{% comment %} Introduction to ComTravel {% endcomment %}
+<section class="about-section py-5">
+    <div class="container">
+        <h1 class="text-center mb-4">About ComTravel</h1>
+
+        <p class="about-intro text-center">
+            Discover the world through real experiences,
+            shared knowledge and a community of travellers.
+        </p>
+
+        <h2 class="mt-5 mb-3">Our Purpose</h2>
+
+        <p>
+            ComTravel is a community-driven travel platform
+            designed to help travellers discover destinations,
+            explore places of interest and make informed
+            decisions when planning their adventures.
+        </p>
+
+        <p>
+            Our aim is to bring travellers together through
+            shared experiences, local knowledge and practical
+            travel information.
+        </p>
+
+        {% comment %} Platform features {% endcomment %}
+        <h2 class="mt-5 mb-4">What ComTravel Offers</h2>
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+                <div class="card destination-card h-100 p-4">
+                    <h3>Discover Destinations</h3>
+                    <p>
+                        Explore destinations around the world
+                        and learn about attractions, landmarks
+                        and places of interest.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card destination-card h-100 p-4">
+                    <h3>Share Experiences</h3>
+                    <p>
+                        Our community is designed to allow
+                        registered users to share travel
+                        experiences and recommendations.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card destination-card h-100 p-4">
+                    <h3>Connect with Travellers</h3>
+                    <p>
+                        Ask questions, exchange knowledge
+                        and learn from the experiences of
+                        other travellers as our community grows.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-md-6">
+                <div class="card destination-card h-100 p-4">
+                    <h3>Plan Your Adventures</h3>
+                    <p>
+                        Our planned trip management features
+                        will allow registered users to organise
+                        trips and create private itineraries.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        {% comment %} Navigation buttons {% endcomment %}
+        <div class="text-center mt-5">
+            <a href="{% url 'destinations:destination_list' %}"
+                class="btn destination-btn m-2">
+                Explore Destinations
+            </a>
+
+            <a href="{% url 'home' %}"
+                class="btn btn-outline-success m-2">
+                Back to Home
+            </a>
+        </div>
+    </div>
+</section>
+
+{% comment %} Visitor registration call to action {% endcomment %}
+{% if not user.is_authenticated %}
+    <section class="registration-section py-5">
+        <div class="container text-center">
+            <h2>Become Part of Our Community</h2>
+
+            <p>
+                Join ComTravel and start your next adventure.
+            </p>
+
+            <a href="{% url 'account_signup' %}"
+                class="btn destination-btn">
+                Register Now
+            </a>
+        </div>
+    </section>
+{% endif %}
+
+{% endblock %}
