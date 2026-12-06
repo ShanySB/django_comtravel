@@ -1,3 +1,8 @@
 from django.shortcuts import render
 
-# Create your views here.
+
+def about(request):
+    """
+    Display information about ComTravel and its purpose.
+    """
+    return render(request, "about/about.html")
