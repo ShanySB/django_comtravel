@@ -289,3 +289,57 @@ footer a:hover {
     line-height: 1.7;
     margin-bottom: 0;
 }
+
+/* Profile Page */
+
+.profile-section {
+    background-color: #f8f9fa;
+}
+
+.profile-section h1,
+.profile-section h2 {
+    color: #3f8d3f;
+}
+
+.profile-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow-wrap: anywhere;
+}
+
+.profile-avatar,
+.profile-avatar-placeholder {
+    width: 140px;
+    height: 140px;
+    border-radius: 50%;
+    margin: 0 auto;
+}
+
+.profile-avatar {
+    object-fit: cover;
+}
+
+.profile-avatar-placeholder {
+    background-color: #3f8d3f;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    font-weight: bold;
+}
+
+.profile-card label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.profile-card input[type="file"] {
+    max-width: 100%;
+}
+
+.profile-card .errorlist {
+    color: #dc3545;
+}
