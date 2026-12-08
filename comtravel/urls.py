@@ -23,4 +23,5 @@ urlpatterns = [
     path('destinations/', include('destinations.urls')),
     path('accounts/', include('allauth.urls')),
     path('about/', include('about.urls')),
+    path('profile/', include('profiles.urls')),
 ]
