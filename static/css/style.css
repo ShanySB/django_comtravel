@@ -343,3 +343,55 @@ footer a:hover {
 .profile-card .errorlist {
     color: #dc3545;
 }
+
+/* ==========================
+   Community Forms
+   ========================== */
+
+.community-section {
+    background-color: #f8f9fa;
+}
+
+.community-section h1 {
+    color: #3f8d3f;
+    font-weight: 700;
+}
+
+.community-card {
+    border: none;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.community-card label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+
+.community-card .form-control,
+.community-card .form-select {
+    border-radius: 8px;
+    padding: 12px;
+}
+
+.community-card .form-control:focus,
+.community-card .form-select:focus {
+    border-color: #3f8d3f;
+    box-shadow: 0 0 0 0.2rem rgba(63, 141, 63, 0.15);
+}
+
+.community-card textarea {
+    resize: vertical;
+}
+
+.community-card .errorlist {
+    color: #dc3545;
+    font-size: 0.9rem;
+    padding-left: 20px;
+}
+
+.community-card .helptext {
+    color: #6c757d;
+    font-size: 0.85rem;
+}
