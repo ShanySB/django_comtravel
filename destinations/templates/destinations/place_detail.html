@@ -32,7 +32,7 @@
 
 {% if user.is_authenticated %}
     <div class="mb-4">
-        <a href="{% url 'community:create_travel_tip' %}"
+        <a href="{% url 'community:create_travel_tip' %}?destination={{ place.destination.id }}&amp;place={{ place.id }}"
             class="btn destination-btn">
             Add a Travel Tip
         </a>

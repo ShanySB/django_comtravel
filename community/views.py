@@ -27,7 +27,12 @@ def create_travel_tip(request):
                 slug=travel_tip.destination.slug
             )
     else:
-        form = TravelTipForm()
+        initial_data = {
+            'destination': request.GET.get('destination'),
+            'place': request.GET.get('place'),
+        }
+
+        form = TravelTipForm(initial=initial_data)
 
     return render(
         request,
