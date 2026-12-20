@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="community-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+                <div class="card community-card p-4 p-md-5">
+
+                    <h1 class="text-center mb-3">
+                        Share a Travel Tip
+                    </h1>
+
+                    <p class="text-center mb-4">
+                        Help fellow travellers by sharing
+                        useful advice, local knowledge
+                        and travel recommendations.
+                    </p>
+
+                    <form method="POST">
+                        {% csrf_token %}
+                        {{ form.as_p }}
+
+                        <p class="small text-muted">
+                            Your travel tip will be reviewed
+                            before being published.
+                        </p>
+
+                        <div class="d-flex flex-wrap gap-2 mt-4">
+                            <button type="submit"
+                                class="btn destination-btn">
+                                Submit Travel Tip
+                            </button>
+
+                            <a href="{% url 'destinations:destination_list' %}"
+                                class="btn btn-outline-secondary">
+                                Cancel
+                            </a>
+                        </div>
+                    </form>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
