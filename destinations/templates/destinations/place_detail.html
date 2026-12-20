@@ -30,6 +30,15 @@
     </div>
 </section>
 
+{% if user.is_authenticated %}
+    <div class="mb-4">
+        <a href="{% url 'community:create_travel_tip' %}"
+            class="btn destination-btn">
+            Add a Travel Tip
+        </a>
+    </div>
+{% endif %}
+
 {% comment %} Visitor registration call to action {% endcomment %}
 {% if not user.is_authenticated %}
     <section class="registration-section py-5">

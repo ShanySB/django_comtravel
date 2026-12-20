@@ -27,6 +27,15 @@
     </div>
 {% endif %}                       
 
+{% if user.is_authenticated %}
+    <div class="mb-4">
+        <a href="{% url 'community:create_travel_tip' %}"
+            class="btn destination-btn">
+            Add a Travel Tip
+        </a>
+    </div>
+{% endif %}
+
 {% comment %} Associated Places {% endcomment %}
 <section class="destination-places-section py-5">
     <div class="container">
