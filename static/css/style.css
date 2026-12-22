@@ -395,3 +395,57 @@ footer a:hover {
     color: #6c757d;
     font-size: 0.85rem;
 }
+
+/* ==========================
+   Community Travel Tips
+   ========================== */
+
+.travel-tips-section {
+    background-color: #f8f9fa;
+}
+
+.travel-tips-section h2 {
+    color: #3f8d3f;
+    font-weight: 700;
+}
+
+.travel-tip-card {
+    border: none;
+    border-left: 5px solid #3f8d3f;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    transition: transform 0.2s ease;
+    overflow-wrap: anywhere;
+}
+
+.travel-tip-card:hover {
+    transform: translateY(-3px);
+}
+
+.travel-tip-card .card-body {
+    padding: 24px;
+}
+
+.travel-tip-card .card-title {
+    color: #3f8d3f;
+    font-weight: 700;
+}
+
+.travel-tip-place {
+    display: inline-block;
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.travel-tip-content {
+    color: #444;
+    line-height: 1.7;
+}
+
+.travel-tip-card hr {
+    border-color: #d9e5d9;
+}
