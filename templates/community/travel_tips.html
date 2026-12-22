@@ -1,0 +1,53 @@
+{% comment %} Display approved community travel tips {% endcomment %}
+<section class="travel-tips-section py-5">
+    <div class="container">
+
+        <h2 class="mb-3">Community Travel Tips</h2>
+
+        <p class="mb-4">
+            Discover useful advice and local knowledge
+            shared by fellow travellers.
+        </p>
+
+        <div class="row g-4">
+            {% for tip in travel_tips %}
+                <div class="col-md-6">
+                    <article class="card travel-tip-card h-100">
+                        <div class="card-body">
+
+                            <h3 class="card-title h5">
+                                {{ tip.title }}
+                            </h3>
+
+                            {% if tip.place %}
+                                <p class="travel-tip-place">
+                                    {{ tip.place.name }}
+                                </p>
+                            {% endif %}
+
+                            <div class="travel-tip-content">
+                                {{ tip.body|linebreaks }}
+                            </div>
+
+                            <hr>
+
+                            <p class="small text-muted mb-0">
+                                Shared by {{ tip.author.username }}
+                                on {{ tip.created_on|date:"d M Y" }}
+                            </p>
+
+                        </div>
+                    </article>
+                </div>
+            {% empty %}
+                <div class="col-12">
+                    <p class="text-muted">
+                        No approved travel tips yet.
+                        Be the first to share your travel advice!
+                    </p>
+                </div>
+            {% endfor %}
+        </div>
+
+    </div>
+</section>
