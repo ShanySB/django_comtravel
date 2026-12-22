@@ -17,19 +17,29 @@ def destination_list(request):
 
 def destination_detail(request, slug):
     """
-    Display the details for a single destination.
+    Display the details and approved travel tips 
+    for a single destination.
     """
     destination = get_object_or_404(Destination, slug=slug)
+
+    travel_tips = destination.travel_tips.filter(
+        approved=True
+    ).order_by('-created_on')
 
     return render(
         request,
         "destinations/destination_detail.html",
-        {"destination": destination}
+        {
+            "destination": destination,
+            "travel_tips": travel_tips
+        }
     )
+
 
 def place_detail(request, destination_slug, place_slug):
     """
-    Display the details for a single place within a destination.
+    Display the details and approved travel tips
+    for a single place within a destination.
     """
     place = get_object_or_404(
         Place,
@@ -37,8 +47,15 @@ def place_detail(request, destination_slug, place_slug):
         slug=place_slug
     )
 
+    travel_tips = place.travel_tips.filter(
+        approved=True
+    ).order_by('-created_on')
+
     return render(
         request,
         "destinations/place_detail.html",
-        {"place": place}
+        {
+            "place": place,
+            "travel_tips": travel_tips
+        }
     )
