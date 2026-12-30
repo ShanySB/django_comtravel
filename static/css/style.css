@@ -449,3 +449,27 @@ footer a:hover {
 .travel-tip-card hr {
     border-color: #d9e5d9;
 }
+
+/* Travel Tip ownership actions */
+
+.travel-tip-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.travel-tip-pending {
+    display: inline-block;
+    background-color: #fff3cd;
+    color: #664d03;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.travel-tip-actions .btn {
+    border-radius: 8px;
+    font-weight: 500;
+}
