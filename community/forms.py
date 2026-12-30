@@ -43,3 +43,26 @@ class TravelTipForm(forms.ModelForm):
                 )
 
         return cleaned_data
+
+class TravelTipEditForm(forms.ModelForm):
+    """
+    Allow registered users to update the title
+    and content of their own travel tips.
+    """
+
+    class Meta:
+        model = TravelTip
+        fields = ['title', 'body']
+
+        labels = {
+            'body': 'Travel Tip',
+        }
+
+        widgets = {
+            'title': forms.TextInput(
+                attrs={'class': 'form-control'}
+            ),
+            'body': forms.Textarea(
+                attrs={'class': 'form-control', 'rows': 5}
+            ),
+        }
