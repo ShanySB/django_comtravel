@@ -9,4 +9,9 @@ urlpatterns = [
         views.create_travel_tip,
         name='create_travel_tip'
     ),
+    path(
+        'travel-tips/<int:tip_id>/edit/',
+        views.edit_travel_tip,
+        name='edit_travel_tip'
+    ),
 ]
