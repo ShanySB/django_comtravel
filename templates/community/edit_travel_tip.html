@@ -1,0 +1,61 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="community-section py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8 col-md-10">
+
+                <div class="card community-card p-4 p-md-5">
+
+                    <h1 class="mb-3">Edit Travel Tip</h1>
+
+                    <p>
+                        Update your travel advice to help fellow
+                        travellers with accurate and useful information.
+                    </p>
+
+                    <div class="mb-4">
+                        <p class="mb-1">
+                            <strong>Destination:</strong>
+                            {{ travel_tip.destination.name }}
+                        </p>
+
+                        {% if travel_tip.place %}
+                            <p class="mb-1">
+                                <strong>Place:</strong>
+                                {{ travel_tip.place.name }}
+                            </p>
+                        {% endif %}
+                    </div>
+
+                    <form method="POST">
+                        {% csrf_token %}
+
+                        {{ form.as_p }}
+
+                        <p class="small text-muted">
+                            Your updated travel tip will be reviewed
+                            before being published again.
+                        </p>
+
+                        <button type="submit"
+                            class="btn destination-btn">
+                            Save Changes
+                        </button>
+
+                        <a href="{% url 'destinations:destination_detail' travel_tip.destination.slug %}"
+                            class="btn btn-outline-secondary">
+                            Cancel
+                        </a>
+                    </form>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
