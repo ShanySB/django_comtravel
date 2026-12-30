@@ -1,4 +1,4 @@
-{% comment %} Display approved community travel tips {% endcomment %}
+{% comment %} Display approved community travel tips and the user's own pending tips {% endcomment %}
 <section class="travel-tips-section py-5">
     <div class="container">
 
@@ -36,13 +36,30 @@
                                 on {{ tip.created_on|date:"d M Y" }}
                             </p>
 
+                            {% if user.is_authenticated and user == tip.author %}
+                                <div class="travel-tip-actions mt-3">
+
+                                    {% if not tip.approved %}
+                                        <span class="travel-tip-pending">
+                                            Awaiting Approval
+                                        </span>
+                                    {% endif %} 
+
+                                    <a href="{% url 'community:edit_travel_tip' tip.id %}"
+                                        class="btn btn-sm btn-outline-success">
+                                        Edit Travel Tip
+                                    </a>
+
+                                </div>
+                            {% endif %}
+
                         </div>
                     </article>
                 </div>
             {% empty %}
                 <div class="col-12">
                     <p class="text-muted">
-                        No approved travel tips yet.
+                        No travel tips to display yet.
                         Be the first to share your travel advice!
                     </p>
                 </div>

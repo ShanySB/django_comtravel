@@ -1,5 +1,6 @@
 from django.shortcuts import render, get_object_or_404
 from .models import Destination, Place
+from django.db.models import Q
 
 
 def destination_list(request):
@@ -22,9 +23,14 @@ def destination_detail(request, slug):
     """
     destination = get_object_or_404(Destination, slug=slug)
 
-    travel_tips = destination.travel_tips.filter(
-        approved=True
-    ).order_by('-created_on')
+    if request.user.is_authenticated:
+        travel_tips = destination.travel_tips.filter(
+            Q(approved=True) | Q(author=request.user)
+         ).order_by('-created_on')
+    else:
+        travel_tips = destination.travel_tips.filter(
+            approved=True
+         ).order_by('-created_on')
 
     return render(
         request,
@@ -47,9 +53,14 @@ def place_detail(request, destination_slug, place_slug):
         slug=place_slug
     )
 
-    travel_tips = place.travel_tips.filter(
-        approved=True
-    ).order_by('-created_on')
+    if request.user.is_authenticated:
+        travel_tips = place.travel_tips.filter(
+            Q(approved=True) | Q(author=request.user)
+        ).order_by('-created_on')
+    else:
+        travel_tips = place.travel_tips.filter(
+            approved=True
+        ).order_by('-created_on')
 
     return render(
         request,
