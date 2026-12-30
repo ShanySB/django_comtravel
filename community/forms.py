@@ -44,6 +44,7 @@ class TravelTipForm(forms.ModelForm):
 
         return cleaned_data
 
+
 class TravelTipEditForm(forms.ModelForm):
     """
     Allow registered users to update the title
